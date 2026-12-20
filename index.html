@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content="A cinematic residential living experience." />
+    <title>Lake Vista — Namma Bengaluru</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-live="polite">
+      <div class="loader__wordmark">LAKE VISTA</div>
+      <div class="loader__track"><span id="loaderBar"></span></div>
+      <div class="loader__count"><span id="loaderCount">0</span>%</div>
+    </div>
+
+    <header class="nav" id="nav">
+      <a class="nav__brand" href="#arrival" aria-label="Return to arrival">
+        <span class="nav__mark">R</span>
+        <span>Lake Vista</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary navigation">
+        <a href="#arrival">Overview</a>
+        <a href="#living">Residences</a>
+        <a href="#lifestyle">Location</a>
+        <a href="#contact">Enquire</a>
+      </nav>
+      <button class="nav__menu" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="cinematic" id="experience" aria-label="Cinematic residence journey">
+        <div class="stage" id="stage">
+          <canvas id="sequenceCanvas" tabindex="0" aria-label="Architectural film sequence. Residence 7A is highlighted as the tower appears while scrolling. Click the highlighted floor to explore its interior."></canvas>
+          <div class="stage__shade"></div>
+
+          <article class="chapter chapter--arrival is-active" id="arrival" data-start="0" data-end="0.35">
+            <div class="hero-kicker">A residence above the ordinary</div>
+            <h1><span>Lake</span><span>Vista</span></h1>
+            <div class="hero-bottom">
+              <a class="back-link" href="#living"><span>01</span> Back to overview</a>
+              <div class="hero-points" aria-label="Residence highlights">
+                <span><i>01</i> Waterfront</span>
+                <span><i>02</i> Sky lounge</span>
+                <span><i>03</i> Lakeside deck</span>
+              </div>
+              <div class="enquiry-card">
+                <p>Add a residence</p>
+                <div class="unit-switcher" aria-label="Residence size">
+                  <button type="button" class="is-selected">A</button>
+                  <button type="button">B</button>
+                  <button type="button">C</button>
+                  <button type="button">D</button>
+                </div>
+                <button class="enquiry-button" type="button">Open Residence <span>↗</span></button>
+              </div>
+            </div>
+            <aside class="selected-residence" id="selectedResidenceCard" aria-live="polite" aria-hidden="true">
+              <p>Selected residence</p>
+              <h2>Residence <span id="selectedResidenceName">7A</span></h2>
+              <button type="button" id="openResidenceButton">Explore residence <span>↗</span></button>
+            </aside>
+          </article>
+
+          <article class="chapter chapter--living" id="living" data-start="0.35" data-end="0.70">
+          </article>
+
+          <article class="chapter chapter--lifestyle" id="lifestyle" data-start="0.70" data-end="1">
+            <p class="eyebrow">Namma Bengaluru <span>03</span></p>
+            <h2>A Life in<br />the Landscape.</h2>
+            <p class="chapter__sub">A private address shaped by water, gardens, and sky.</p>
+            <div class="cta-row" id="contact">
+              <a class="button button--light" href="#visit">Explore Residences</a>
+              <a class="button button--quiet" href="#visit">Schedule a Visit</a>
+            </div>
+          </article>
+
+          <aside class="scene-progress" aria-label="Experience progress">
+            <span id="progressLabel">01</span>
+            <div><i id="progressBar"></i></div>
+            <span>03</span>
+          </aside>
+        </div>
+      </section>
+
+      <section class="visit" id="visit">
+        <p class="eyebrow">Private appointments</p>
+        <h2>Experience it<br />for yourself.</h2>
+        <a class="button button--dark" href="mailto:hello@residence.example">Schedule a Visit</a>
+      </section>
+    </main>
+
+    <div class="interior-tour" id="interiorTour" aria-hidden="true">
+      <div class="interior-tour__scroller" id="interiorScroller" tabindex="0">
+        <div class="interior-tour__length">
+          <div class="interior-tour__stage">
+            <canvas id="interiorCanvas" aria-label="Scroll through the selected residence interior"></canvas>
+            <div class="interior-tour__shade"></div>
+            <div class="interior-tour__top">
+              <button type="button" id="closeInteriorButton">Return to building <span>↖</span></button>
+              <p>Residence <span id="tourResidence">7A</span></p>
+            </div>
+            <p class="interior-tour__room" id="interiorRoomLabel" aria-live="polite">Living &amp; Dining</p>
+            <nav class="interior-tabs" id="interiorTabs" aria-label="Interior areas">
+              <button type="button" aria-pressed="true" class="is-active" data-room="0">Living &amp; Dining</button>
+              <button type="button" aria-pressed="false" data-room="1">Kitchen</button>
+              <button type="button" aria-pressed="false" data-room="2">Master Bedroom</button>
+              <button type="button" aria-pressed="false" data-room="3">Bathroom</button>
+            </nav>
+            <p class="interior-tour__status" id="interiorStatus" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#arrival">Residences</a>
+      <a href="#living">Lifestyle</a>
+      <a href="#lifestyle">Amenities</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
